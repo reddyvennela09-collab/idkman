@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BE MY GALENTINE!!!!💖</title>
+<style>
+body{
+  margin:0;
+  font-family:Comic Sans MS, cursive;
+  background:linear-gradient(45deg, hotpink, yellow, cyan, lime);
+  background-size:400% 400%;
+  animation:bgMove 6s infinite alternate;
+  overflow:hidden;
+  text-align:center;
+}
+@keyframes bgMove{0%{background-position:left;}100%{background-position:right;}}
+
+.box{
+  margin-top:80px;
+  background:white;
+  padding:30px;
+  border:6px dotted black;
+  display:inline-block;
+  transform:rotate(-2deg);
+}
+
+h1{animation:shake 0.5s infinite alternate;}
+@keyframes shake{from{transform:rotate(-3deg);}to{transform:rotate(3deg);}}
+
+button{
+  margin:10px;
+  padding:15px 20px;
+  font-size:18px;
+  border:3px solid black;
+  cursor:pointer;
+}
+
+#runaway{position:relative;}
+
+.hidden{display:none;margin-top:20px;font-size:20px;}
+
+.floating{
+  position:absolute;
+  font-size:30px;
+  animation:float 5s linear infinite;
+}
+@keyframes float{0%{transform:translateY(100vh) rotate(0);}100%{transform:translateY(-10vh) rotate(360deg);}}
+
+#jumpscare{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:black;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+#jumpscare img{width:300px;}
+
+#goofyExplosion{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:white;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:2000;
+  animation:flash 0.2s alternate infinite;
+}
+@keyframes flash{
+  from{background:white;}
+  to{background:hotpink;}
+}
+#goofyExplosion img{width:250px;}
+
+.popup{
+  display:none;
+  position:fixed;
+  top:30%;left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:30px;
+  border:5px solid red;
+  z-index:1000;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>💖💅 HAPPY GALENTINES TO LOML 💅💖</h1>
+<p>MY FAVOURITE LADY SINCE DAY 1 💕👯‍♀️ AND I REALLLLYYYYYY MISSSSSS YOUUUUU SO MUCHHHHHHH 😭💖✨ Argue with the wall 🧱😌</p>
+
+<button onclick="reveal()">DO NOT CLICK 😈</button>
+<button id="runaway" onmouseover="moveButton()">Click me if you're cool</button>
+<button onclick="startQuiz()">Friendship Test 🎤</button>
+<button onclick="triggerJumpscare()">Totally Normal Button</button>
+<button onclick="noBoys()">Secret Rule</button>
+
+
+<div class="hidden" id="msg">💍📜 Friendship contract activated. You're stuck with me forever. No refunds. No exchanges. No escape. 💖🤝💅</div>
+<div class="hidden" id="quiz"></div>
+</div>
+
+<div id="jumpscare">
+<img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif">
+</div>
+
+<div id="goofyExplosion">
+<h1>🚨💀 YOU WERE TOLD NOT TO CLICK 💀🚨</h1>
+<img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+
+<p style="font-size:22px;">WHY WOULD YOU CLICK THAT??? 😭😂🤡</p>
+</div>
+
+<div class="popup" id="boysPopup">
+<h2>🚫 NO BOYS ALLOWED 🚫</h2>
+<p>This website is protected by Bestie Security™</p>
+<button onclick="closePopup()">Okay fine</button>
+<p style="margin-top:40px;font-size:18px;">— from vennela 💌</p>
+</div>
+
+<audio id="boom" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+
+<script>
+function reveal(){
+ document.getElementById('msg').style.display='block';
+ document.getElementById('boom').play();
+ const explosion=document.getElementById('goofyExplosion');
+ explosion.style.display='flex';
+ setTimeout(()=>{explosion.style.display='none';},2000);
+}
+
+function moveButton(){
+ const btn=document.getElementById('runaway');
+ btn.style.position='absolute';
+ btn.style.left=Math.random()*80+'vw';
+ btn.style.top=Math.random()*80+'vh';
+}
+
+function startQuiz(){
+ const quiz=document.getElementById('quiz');
+ quiz.style.display='block';
+ quiz.innerHTML=`<p>Question: Who is the superior duo?</p>
+ <button onclick="correct()">Us obviously</button>
+ <button onclick="wrong()">Other people</button>`;
+}
+
+function correct(){
+ document.getElementById('quiz').innerHTML="DUHHHHH. 💅";
+}
+
+function wrong(){
+ document.getElementById('quiz').innerHTML="Chi siggu undha niku asal.";
+}
+
+function triggerJumpscare(){
+ const js=document.getElementById('jumpscare');
+ js.style.display='flex';
+ document.getElementById('boom').play();
+ setTimeout(()=>{js.style.display='none';},1500);
+}
+
+function noBoys(){
+ document.getElementById('boysPopup').style.display='block';
+}
+function closePopup(){
+ document.getElementById('boysPopup').style.display='none';
+}
+
+
+function createEmoji(){
+ const emoji=document.createElement('div');
+ emoji.classList.add('floating');
+ emoji.innerHTML=['💖','😂','💅','💀','✨'][Math.floor(Math.random()*5)];
+ emoji.style.left=Math.random()*100+'vw';
+ emoji.style.animationDuration=(Math.random()*3+3)+'s';
+ document.body.appendChild(emoji);
+ setTimeout(()=>emoji.remove(),5000);
+}
+setInterval(createEmoji,400);
+</script>
+
+</body>
+</html>
